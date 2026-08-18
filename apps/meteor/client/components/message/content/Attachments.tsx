@@ -7,11 +7,17 @@ export type AttachmentsProps = {
 	attachments: MessageAttachmentBase[];
 	id?: string | undefined;
 	source?: AudioAttachmentSource;
+	keyPrefix?: string;
 };
 
-const Attachments = ({ attachments, id, source }: AttachmentsProps) => {
+const Attachments = ({ attachments, id, source, keyPrefix }: AttachmentsProps) => {
 	return (
-		<>{attachments?.map((attachment, index) => <AttachmentsItem key={index} id={id} attachment={{ ...attachment }} source={source} />)}</>
+		<>
+			{attachments?.map((attachment, index) => {
+				const path = keyPrefix ? `${keyPrefix}.${index}` : String(index);
+				return <AttachmentsItem key={index} id={id} path={path} attachment={{ ...attachment }} source={source} />;
+			})}
+		</>
 	);
 };
 

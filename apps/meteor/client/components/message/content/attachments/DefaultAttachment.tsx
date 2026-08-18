@@ -20,6 +20,7 @@ import {
 	useToggleMessageCollapse,
 } from '../../../../views/room/MessageList/contexts/CollapsedMessagesContext';
 import MarkdownText from '../../../MarkdownText';
+import { useCollapse } from '../../hooks/useCollapse';
 import CollapsibleContent from '../collapsible/CollapsibleContent';
 
 const applyMarkdownIfRequires = (
@@ -30,16 +31,20 @@ const applyMarkdownIfRequires = (
 ): ReactNode => (list?.includes(key) ? <MarkdownText parseEmoji variant={variant} content={text} /> : text);
 
 export type DefaultAttachmentProps = MessageAttachmentDefault & {
-	/** Id of the message this attachment belongs to, used to persist its collapse state across scroll. */
-	mid?: string;
+	collapseKey?: string;
 };
 
-const DefaultAttachment = ({ mid, ...attachment }: DefaultAttachmentProps) => {
-	const collapseByDefault = useAttachmentIsCollapsedByDefault();
-	const defaultCollapsed = collapseByDefault || !!attachment.collapsed;
-	const toggled = useIsMessageCollapseToggled(mid);
-	const collapsed = toggled ? !defaultCollapsed : defaultCollapsed;
-	const toggleCollapse = useToggleMessageCollapse(mid);
+const DefaultAttachment = ({ collapseKey, ...attachment }: DefaultAttachmentProps) => {
+	const defaultCollapsed = useAttachmentIsCollapsedByDefault() || !!attachment.collapsed;
+	const toggled = useIsMessageCollapseToggled(collapseKey);
+	const togglePersistedCollapse = useToggleMessageCollapse(collapseKey);
+	// Without a collapseKey (e.g. the composer's quoted-message preview, which has no real
+	// message id to key off of) there's nothing to persist across scroll, so fall back to
+	// plain local state instead of leaving the toggle permanently inert.
+	const [localCollapsed, toggleLocalCollapse] = useCollapse(attachment.collapsed);
+
+	const collapsed = collapseKey ? toggled !== defaultCollapsed : localCollapsed;
+	const toggleCollapse = collapseKey ? togglePersistedCollapse : toggleLocalCollapse;
 
 	return (
 		<AttachmentBlock
