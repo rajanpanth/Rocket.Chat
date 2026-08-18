@@ -23,9 +23,6 @@ const AttachmentsItem = ({ attachment, id, path, source }: AttachmentsItemProps)
 		return <QuoteAttachment attachment={attachment} source={source} path={path} />;
 	}
 
-	// Scoped to this attachment's full path so messages with more than one collapsible
-	// attachment toggle independently instead of sharing a single collapse state, and so
-	// an attachment nested inside a quote can't collide with a top-level one at the same index.
 	const collapseKey = source?.mid ? `${source.mid}-${path}` : undefined;
 
 	return <DefaultAttachment {...attachment} collapseKey={collapseKey} />;

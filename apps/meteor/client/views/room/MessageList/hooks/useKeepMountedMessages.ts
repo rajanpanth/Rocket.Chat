@@ -9,11 +9,9 @@ export const useKeepMountedMessages = (messages: IMessage[], canPreview: boolean
 		// growing a message) and the iframe flickers.
 		//
 		// Don't extend this to other message/attachment types just to preserve some local
-		// UI state (e.g. a collapse/expand toggle). Every match here stays mounted for the
-		// life of the list regardless of scroll position, so it only scales for the "needs
-		// a live browser resource" case above — adding more to it defeats virtualization in
-		// media-heavy channels. For plain state, persist it externally instead (see
-		// CollapsedAttachmentsContext) and let virtua keep recycling the row normally.
+		// UI state. Every match here stays mounted for the life of the list regardless of
+		// scroll position, so it only scales for the "needs a live browser resource" case
+		// above and adding more to it defeats virtualization in media-heavy channels.
 		const hasUrlPreview = message.urls?.some((url) => Object.keys(url.meta ?? {}).length > 0 || !!url.headers) ?? false;
 		if ((message.files?.length ?? 0) > 0 || hasUrlPreview) {
 			acc.push(index + offset);

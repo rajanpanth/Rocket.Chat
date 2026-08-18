@@ -39,8 +39,7 @@ const DefaultAttachment = ({ collapseKey, ...attachment }: DefaultAttachmentProp
 	const toggled = useIsAttachmentCollapseToggled(collapseKey);
 	const togglePersistedCollapse = useToggleAttachmentCollapse(collapseKey);
 	// Without a collapseKey (e.g. the composer's quoted-message preview, which has no real
-	// message id to key off of) there's nothing to persist across scroll, so fall back to
-	// plain local state instead of leaving the toggle permanently inert.
+	// message id to key off of) fall back to plain local state
 	const [localCollapsed, toggleLocalCollapse] = useCollapse(attachment.collapsed);
 
 	const collapsed = collapseKey ? toggled !== defaultCollapsed : localCollapsed;

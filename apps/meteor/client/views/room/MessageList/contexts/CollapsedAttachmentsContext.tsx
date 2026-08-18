@@ -38,7 +38,6 @@ export const CollapsedAttachmentsContext = createContext<CollapsedAttachmentsCon
 	collapseToggleStore,
 });
 
-/** Whether `collapseKey`'s attachment collapse state was manually toggled away from the site default. */
 export const useIsAttachmentCollapseToggled = (collapseKey: string | undefined): boolean => {
 	const { collapseToggleStore } = useContext(CollapsedAttachmentsContext);
 
