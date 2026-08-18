@@ -3,6 +3,10 @@ import { act, renderHook } from '@testing-library/react';
 import { collapseToggleStore, useIsAttachmentCollapseToggled, useToggleAttachmentCollapse } from './CollapsedAttachmentsContext';
 import { MAX_TOGGLED_ATTACHMENTS } from '../../../../lib/constants';
 
+beforeEach(() => {
+	collapseToggleStore.toggledAttachments.clear();
+});
+
 it('should not be toggled by default', () => {
 	const { result } = renderHook(() => useIsAttachmentCollapseToggled('message-a-0'));
 	expect(result.current).toBe(false);
