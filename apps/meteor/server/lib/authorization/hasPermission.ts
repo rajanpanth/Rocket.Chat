@@ -5,7 +5,7 @@ import type { IUser, IPermission, IRoom } from '@rocket.chat/core-typings';
 // Forward only the fields the permission check needs, so a full user document
 // (with services, e2e keys, etc.) isn't serialized to the authorization service.
 const toSubject = (user: IUser['_id'] | UserWithRoles): IUser['_id'] | UserWithRoles =>
-	typeof user === 'string' ? user : { _id: user._id, roles: user.roles };
+	!user || typeof user === 'string' ? user : { _id: user._id, roles: user.roles };
 
 export const hasAllPermissionAsync = async (
 	user: IUser['_id'] | UserWithRoles,
