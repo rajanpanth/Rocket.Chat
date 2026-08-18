@@ -3,6 +3,11 @@ import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 
 import DefaultAttachment from './DefaultAttachment';
+import { collapseToggleStore } from '../../../../views/room/MessageList/contexts/CollapsedAttachmentsContext';
+
+beforeEach(() => {
+	collapseToggleStore.toggledAttachments.clear();
+});
 
 const giphyAttachment = (collapseKey: string | undefined) => ({
 	collapseKey,

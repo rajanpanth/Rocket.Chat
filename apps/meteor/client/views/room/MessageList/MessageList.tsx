@@ -24,7 +24,7 @@ import RoomForeword from '../body/RoomForeword/RoomForeword';
 import { useStoreScrollPosition } from '../body/hooks/useStoreScrollPosition';
 import { useChat } from '../contexts/ChatContext';
 import type { RetentionPolicy } from '../hooks/useRetentionPolicy';
-import { CollapsedMessagesProvider } from '../providers/CollapsedMessagesProvider';
+import { CollapsedAttachmentsProvider } from '../providers/CollapsedAttachmentsProvider';
 import { useKeepMountedMessages } from './hooks/useKeepMountedMessages';
 
 export type MessageListProps = {
@@ -256,7 +256,7 @@ export const MessageList = function MessageList({
 	return (
 		<MessageListProvider>
 			<SelectedMessagesProvider>
-				<CollapsedMessagesProvider>
+				<CollapsedAttachmentsProvider>
 					<VList
 						ref={virtualizerRef}
 						shift={isPrepend.current === true}
@@ -320,7 +320,7 @@ export const MessageList = function MessageList({
 						})}
 						{hasMoreNextMessages ? <li className='load-more'>{isLoadingMoreMessages ? <LoadingMessagesIndicator /> : null}</li> : null}
 					</VList>
-				</CollapsedMessagesProvider>
+				</CollapsedAttachmentsProvider>
 			</SelectedMessagesProvider>
 		</MessageListProvider>
 	);

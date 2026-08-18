@@ -16,9 +16,9 @@ import AttachmentText from './structure/AttachmentText';
 import AttachmentThumb from './structure/AttachmentThumb';
 import AttachmentTitle from './structure/AttachmentTitle';
 import {
-	useIsMessageCollapseToggled,
-	useToggleMessageCollapse,
-} from '../../../../views/room/MessageList/contexts/CollapsedMessagesContext';
+	useIsAttachmentCollapseToggled,
+	useToggleAttachmentCollapse,
+} from '../../../../views/room/MessageList/contexts/CollapsedAttachmentsContext';
 import MarkdownText from '../../../MarkdownText';
 import { useCollapse } from '../../hooks/useCollapse';
 import CollapsibleContent from '../collapsible/CollapsibleContent';
@@ -36,8 +36,8 @@ export type DefaultAttachmentProps = MessageAttachmentDefault & {
 
 const DefaultAttachment = ({ collapseKey, ...attachment }: DefaultAttachmentProps) => {
 	const defaultCollapsed = useAttachmentIsCollapsedByDefault() || !!attachment.collapsed;
-	const toggled = useIsMessageCollapseToggled(collapseKey);
-	const togglePersistedCollapse = useToggleMessageCollapse(collapseKey);
+	const toggled = useIsAttachmentCollapseToggled(collapseKey);
+	const togglePersistedCollapse = useToggleAttachmentCollapse(collapseKey);
 	// Without a collapseKey (e.g. the composer's quoted-message preview, which has no real
 	// message id to key off of) there's nothing to persist across scroll, so fall back to
 	// plain local state instead of leaving the toggle permanently inert.

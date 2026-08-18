@@ -13,7 +13,7 @@ export const useKeepMountedMessages = (messages: IMessage[], canPreview: boolean
 		// life of the list regardless of scroll position, so it only scales for the "needs
 		// a live browser resource" case above — adding more to it defeats virtualization in
 		// media-heavy channels. For plain state, persist it externally instead (see
-		// CollapsedMessagesContext) and let virtua keep recycling the row normally.
+		// CollapsedAttachmentsContext) and let virtua keep recycling the row normally.
 		const hasUrlPreview = message.urls?.some((url) => Object.keys(url.meta ?? {}).length > 0 || !!url.headers) ?? false;
 		if ((message.files?.length ?? 0) > 0 || hasUrlPreview) {
 			acc.push(index + offset);
