@@ -1,6 +1,7 @@
 import { act, renderHook } from '@testing-library/react';
 
-import { useIsMessageCollapseToggled, useToggleMessageCollapse } from './CollapsedMessagesContext';
+import { collapseToggleStore, useIsMessageCollapseToggled, useToggleMessageCollapse } from './CollapsedMessagesContext';
+import { MAX_TOGGLED_ATTACHMENTS } from '../../../../lib/constants';
 
 it('should not be toggled by default', () => {
 	const { result } = renderHook(() => useIsMessageCollapseToggled('message-a'));
@@ -48,4 +49,16 @@ it('should be a no-op when the message id is undefined', () => {
 	act(() => toggle.current());
 
 	expect(isToggled.current).toBe(false);
+});
+
+it('should evict the oldest toggle once the store is full, keeping it bounded', () => {
+	const total = MAX_TOGGLED_ATTACHMENTS + 1;
+	for (let i = 0; i < total; i++) {
+		collapseToggleStore.toggle(`bulk-${i}`);
+	}
+
+	expect(collapseToggleStore.toggledAttachments.size).toBe(MAX_TOGGLED_ATTACHMENTS);
+	expect(collapseToggleStore.isToggled('bulk-0')).toBe(false);
+	expect(collapseToggleStore.isToggled('bulk-1')).toBe(true);
+	expect(collapseToggleStore.isToggled(`bulk-${total - 1}`)).toBe(true);
 });

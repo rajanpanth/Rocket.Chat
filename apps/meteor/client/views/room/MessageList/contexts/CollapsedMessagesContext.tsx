@@ -1,26 +1,31 @@
 import { Emitter } from '@rocket.chat/emitter';
 import { createContext, useCallback, useContext, useSyncExternalStore } from 'react';
 
-/**
- * Tracks which messages had their attachment collapse state manually toggled away from the
- * site default, keyed by message id. Kept as a plain Set so it works
- * regardless of whether "Collapse Embedded Media by Default" is on or off.
- */
+import { MAX_TOGGLED_ATTACHMENTS } from '../../../../lib/constants';
+
 export const collapseToggleStore = new (class CollapseToggleStore extends Emitter<{ [mid: string]: boolean }> {
-	toggledMessages = new Set<string>();
+	toggledAttachments = new Set<string>();
 
 	isToggled(mid: string): boolean {
-		return this.toggledMessages.has(mid);
+		return this.toggledAttachments.has(mid);
 	}
 
 	toggle(mid: string): void {
-		if (this.toggledMessages.has(mid)) {
-			this.toggledMessages.delete(mid);
+		if (this.toggledAttachments.has(mid)) {
+			this.toggledAttachments.delete(mid);
 			this.emit(mid, false);
 			return;
 		}
 
-		this.toggledMessages.add(mid);
+		if (this.toggledAttachments.size >= MAX_TOGGLED_ATTACHMENTS) {
+			const oldest = this.toggledAttachments.values().next().value;
+			if (oldest !== undefined) {
+				this.toggledAttachments.delete(oldest);
+				this.emit(oldest, false);
+			}
+		}
+
+		this.toggledAttachments.add(mid);
 		this.emit(mid, true);
 	}
 })();
